@@ -54,7 +54,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build autoconf autoconf-archive automake libtool \
-            libxt-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libxkbcommon-dev
+            libxt-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev \
+            '^libxcb.*-dev' libx11-xcb-dev libxrender-dev libxi-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev
 
       - name: Create the package cache folder
         shell: bash
@@ -96,17 +98,17 @@ jobs:
 
       # Temporary: shows whether VXL code with restrictive licences reaches our programs.
       - name: Look for restricted VXL routines
-        if: runner.os == 'Linux'
+        if: "!cancelled() && runner.os == 'Linux'"
         run: |
           for program in build/linux-full/tests/libraries/thalweg_*_tests; do
             echo "$program: $(nm "$program" | grep -cE ' (triangulate|v3p_netlib_rpoly_)$' || true)"
           done
           find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -print
           find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -exec nm {} + 2>/dev/null |
-            grep -E ' T (triangulate|v3p_netlib_rpoly_)$'
+            grep -E ' T (triangulate|v3p_netlib_rpoly_)$' || true
 
       - name: clang-tidy on the files that need these libraries
-        if: runner.os == 'Linux'
+        if: "!cancelled() && runner.os == 'Linux'"
         run: |
           python3 -m venv "$RUNNER_TEMP/style"
           "$RUNNER_TEMP/style/bin/pip" install -r requirements-dev.txt
