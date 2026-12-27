@@ -39,5 +39,5 @@ Thalweg turns a brain scan into a 3D aneurysm model, simulates its blood flow, a
 
 - C++20, CMake presets, vcpkg with pinned versions, GoogleTest.
 - Windows uses Visual Studio 2022; Linux uses GCC. The core library must build on both.
-- Start each source file with `// SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Thalweg-CUDA-exception`.
+- Start each source file with `// SPDX-License-Identifier: GPL-3.0-or-later WITH AdditionRef-Thalweg-CUDA-exception`.
 - Write documentation in short, plain sentences.
