@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run for the old one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  VCPKG_DISABLE_METRICS: 1
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.preset }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [linux-debug, linux-release]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-vcpkg
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - run: ctest --preset ${{ matrix.preset }}
+
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-vcpkg
+      - run: cmake --preset windows
+      - run: cmake --build --preset windows-debug
+      - run: ctest --preset windows-debug
+      - run: cmake --build --preset windows-release
+      - run: ctest --preset windows-release
+
+  style:
+    name: Style
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned style tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/style"
+          "$RUNNER_TEMP/style/bin/pip" install -r requirements-dev.txt
+          echo "$RUNNER_TEMP/style/bin" >> "$GITHUB_PATH"
+      - name: clang-format
+        run: git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run -Werror
+      - uses: ./.github/actions/setup-vcpkg
+      # clang-tidy reads the compiler flags that this step writes.
+      - run: cmake --preset linux-debug
+      - name: clang-tidy
+        run: git ls-files '*.cpp' | xargs clang-tidy --quiet -p build/linux-debug

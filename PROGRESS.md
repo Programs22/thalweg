@@ -12,10 +12,12 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part A, step 1: core library and CMake presets
 - Milestone 1, part A, step 2: `thalweg` command line program
 - Milestone 1, part A, step 3: GoogleTest suite and command line tests
+- Milestone 1, part A, step 4: GitHub Actions jobs and [build instructions](docs/building.md)
 
 ## Next
 
-- Milestone 1, part A, in a cloud session: GitHub Actions
+- Milestone 1, part A: owner reviews and merges the pull request once all GitHub Actions jobs pass
+- Milestone 1, part B: ITK, VTK and Qt as optional features
 
 ## Open questions
 
