@@ -54,7 +54,9 @@ For a release build, use `linux-release` in all three commands.
 
 ## Build with ITK, VTK and Qt
 
-These libraries are optional and off by default. The first build compiles them, which takes hours. Later builds reuse the result.
+These libraries are optional and off by default. The first build compiles them, and later builds reuse the result.
+
+On GitHub's machines, the first release build took 2.8 hours on Windows. On Linux it takes roughly 1.5 to 2 hours. A build that reuses the libraries took 3 minutes on Linux. The Windows presets also build debug libraries, so expect a longer first build there.
 
 Each has its own option: `THALWEG_WITH_ITK`, `THALWEG_WITH_VTK` and `THALWEG_WITH_QT`. The presets below turn on all three.
 
