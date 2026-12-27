@@ -11,10 +11,11 @@ Update this file after every completed step, so that a new session can continue 
 - Build tools and VTK 9.3.0 agreed (decisions 0012 and 0013)
 - Milestone 1, part A, step 1: core library and CMake presets
 - Milestone 1, part A, step 2: `thalweg` command line program
+- Milestone 1, part A, step 3: GoogleTest suite and command line tests
 
 ## Next
 
-- Milestone 1, part A, in a cloud session: tests, then GitHub Actions
+- Milestone 1, part A, in a cloud session: GitHub Actions
 
 ## Open questions
 

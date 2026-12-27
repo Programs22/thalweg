@@ -15,3 +15,8 @@ include(cmake/Warnings.cmake)
 
 add_subdirectory(src)
 add_subdirectory(apps/cli)
+
+if(THALWEG_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
