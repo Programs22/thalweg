@@ -16,13 +16,15 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part A merged
 - Milestone 1, part B, step 1: branch naming rule and decision 0014
 - Milestone 1, part B, steps 2 to 4: ITK, VTK and Qt build together on Linux in GitHub Actions. The ITK and VTK tests pass. The Qt test needs a rebuild with more Qt features.
+- Milestone 1, part B, step 5: [licence check](docs/licences.md)
 
 ## Next
 
-- Milestone 1, part B: get the full build passing on Linux and Windows, then write up the licence check
+- Milestone 1, part B: get the full build passing on Linux and Windows, then record build times and open the pull request
 
 ## Open questions
 
+- vcpkg's ITK brings in the Triangle routine, whose licence limits commercial use. Decide what to do before releasing a program that uses ITK. See [licences](docs/licences.md).
 - Cloud sessions cannot build ITK, VTK or Qt: the network policy blocks `sqlite.org` and `ftp.gnu.org`, which vcpkg downloads from. GitHub Actions builds them instead.
 - VTK 9.3.0 cannot write VTKHDF files. Choose how to write flow results before saved cases are built.
 - The VMTK trial must be repeated with VTK 9.3.0 (part C).
