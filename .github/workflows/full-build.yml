@@ -14,7 +14,7 @@ on:
       - .github/actions/**
       - .github/workflows/full-build.yml
   push:
-    # The feature branch is listed only until the Linux build works, before the pull request.
+    # The feature branch is listed only until the pull request is opened.
     branches: [main, claude/optional-itk-vtk-qt]
     paths: *paths
 
@@ -43,6 +43,14 @@ jobs:
             configure: linux-full
             build: linux-full
             triplet: x64-linux-release
+            options: --clean-after-build
+          - name: Windows
+            runner: windows-2022
+            configure: windows-full
+            build: windows-full-release
+            triplet: x64-windows-release
+            # Qt and VTK need a short build path on Windows.
+            options: --clean-after-build;--x-buildtrees-root=C:/b
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,7 +86,7 @@ jobs:
           cmake --preset ${{ matrix.configure }} \
             -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
             -DVCPKG_HOST_TRIPLET=${{ matrix.triplet }} \
-            "-DVCPKG_INSTALL_OPTIONS=--clean-after-build" || status=$?
+            "-DVCPKG_INSTALL_OPTIONS=${{ matrix.options }}" || status=$?
           after=$(find vcpkg-cache -name '*.zip' | wc -l)
           echo "New packages: $((after - before))"
           du -sh vcpkg-cache
@@ -106,6 +114,14 @@ jobs:
           find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -print
           find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -exec nm {} + 2>/dev/null |
             grep -E ' T (triangulate|v3p_netlib_rpoly_)$' || true
+
+      # Temporary: the same question for the Windows DLLs. The netlib library itself should match.
+      - name: Look for restricted VXL text
+        if: "!cancelled() && runner.os == 'Windows'"
+        shell: bash
+        run: |
+          grep -rlF 'Please report this bug to jrs' build/windows-full \
+            --include='*.dll' --include='*.exe' --include='*.lib' || echo "No match"
 
       - name: clang-tidy on the files that need these libraries
         if: "!cancelled() && runner.os == 'Linux'"

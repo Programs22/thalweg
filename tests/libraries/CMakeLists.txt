@@ -1,5 +1,9 @@
 # One small test per optional library, and one program that links all of them together.
 
+# vcpkg does not copy Qt's plugins next to the programs, so the tests are told where to find them.
+set(qt_plugin_dir
+    "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/$<$<CONFIG:Debug>:debug/>Qt6/plugins")
+
 # Adds a test program, with "prefix" in front of each test name.
 function(add_library_test target prefix)
     add_executable(${target} ${ARGN})
@@ -7,7 +11,9 @@ function(add_library_test target prefix)
     gtest_discover_tests(
         ${target}
         TEST_PREFIX "${prefix}"
-        PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+        PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            ENVIRONMENT_MODIFICATION "QT_PLUGIN_PATH=set:${qt_plugin_dir}")
 endfunction()
 
 # ITK headers are marked as system headers, so our warning flags skip them.

@@ -15,11 +15,11 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part A, step 4: GitHub Actions jobs and [build instructions](docs/building.md)
 - Milestone 1, part A merged
 - Milestone 1, part B, step 1: branch naming rule and decision 0014
-- Milestone 1, part B, steps 2 to 4: ITK, VTK and Qt options and tests written, but not yet compiled
+- Milestone 1, part B, steps 2 to 4: ITK, VTK and Qt build together on Linux in GitHub Actions. The ITK and VTK tests pass. The Qt test needs a rebuild with more Qt features.
 
 ## Next
 
-- Milestone 1, part B: get the full build passing on Linux, then Windows, then check licences
+- Milestone 1, part B: get the full build passing on Linux and Windows, then write up the licence check
 
 ## Open questions
 

@@ -35,11 +35,24 @@
           "name": "qtbase",
           "default-features": false,
           "features": [
+            "freetype",
             "gui",
+            "harfbuzz",
             "opengl",
+            "png",
             "thread",
             "widgets"
           ]
+        },
+        {
+          "name": "qtbase",
+          "default-features": false,
+          "features": [
+            "fontconfig",
+            "xcb",
+            "xcb-xlib"
+          ],
+          "platform": "linux"
         },
         {
           "name": "vtk",
