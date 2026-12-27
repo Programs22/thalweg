@@ -10,10 +10,11 @@ Update this file after every completed step, so that a new session can continue 
 - Coding style agreed, with clang-format and clang-tidy settings (decision 0011)
 - Build tools and VTK 9.3.0 agreed (decisions 0012 and 0013)
 - Milestone 1, part A, step 1: core library and CMake presets
+- Milestone 1, part A, step 2: `thalweg` command line program
 
 ## Next
 
-- Milestone 1, part A, in a cloud session: command line program, then tests, then GitHub Actions
+- Milestone 1, part A, in a cloud session: tests, then GitHub Actions
 
 ## Open questions
 

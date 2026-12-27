@@ -14,3 +14,4 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(cmake/Warnings.cmake)
 
 add_subdirectory(src)
+add_subdirectory(apps/cli)
