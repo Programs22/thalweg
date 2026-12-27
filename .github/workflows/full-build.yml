@@ -94,6 +94,17 @@ jobs:
       - run: cmake --build --preset ${{ matrix.build }}
       - run: ctest --preset ${{ matrix.build }}
 
+      # Temporary: shows whether VXL code with restrictive licences reaches our programs.
+      - name: Look for restricted VXL routines
+        if: runner.os == 'Linux'
+        run: |
+          for program in build/linux-full/tests/libraries/thalweg_*_tests; do
+            echo "$program: $(nm "$program" | grep -cE ' (triangulate|v3p_netlib_rpoly_)$' || true)"
+          done
+          find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -print
+          find build/linux-full/vcpkg_installed -name 'lib*netlib*.a' -exec nm {} + 2>/dev/null |
+            grep -E ' T (triangulate|v3p_netlib_rpoly_)$'
+
       - name: clang-tidy on the files that need these libraries
         if: runner.os == 'Linux'
         run: |

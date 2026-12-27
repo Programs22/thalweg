@@ -37,6 +37,7 @@
           "features": [
             "gui",
             "opengl",
+            "thread",
             "widgets"
           ]
         },
