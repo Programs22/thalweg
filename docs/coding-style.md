@@ -40,7 +40,7 @@ Run clang-format before every commit. It sets 4 spaces, 100 characters per line 
 **Blank lines** (checked in review, because clang-format cannot add them)
 
 - Leave one after each `if`, `if`/`else` chain, `switch`, `for` and `while`.
-- Leave one between the cases of a `switch`.
+- None is needed between the cases of a `switch`.
 - None is needed before a closing brace.
 
 ```cpp
@@ -48,7 +48,6 @@ switch (method)
 {
 case CentrelineMethod::Vmtk:
     return vmtkCentreline(surface);
-
 case CentrelineMethod::Native:
     return nativeCentreline(surface);
 }
@@ -120,7 +119,8 @@ void Grid::setSpacing(Millimetres spacing)
 - Document every public class and function with `///`: what it does, its units and what it throws.
 - Inside functions, explain why. Do not repeat the code in words.
 - Cite the paper, equation or decision record behind numerical code.
-- Write `// TODO(#12): …` with a GitHub issue number. Do not commit commented-out code.
+- Write `// TODO(#12): …` with a GitHub issue number.
+- Commented-out code may stay if it is useful or likely to be needed again. Put a note above it that says why it is kept and when it would be used. Delete it when the note no longer holds.
 
 ```cpp
 /// Sets the distance between grid points.
@@ -129,6 +129,9 @@ void setSpacing(Millimetres spacing);
 
 // Linear, not quadratic: more stable for this flow. See docs/architecture.md.
 applyWallCondition(cells);
+
+// Kept for comparison: the simpler wall method, used if the linear one proves unstable.
+// applyHalfWayWall(cells);
 ```
 
 ## Files
