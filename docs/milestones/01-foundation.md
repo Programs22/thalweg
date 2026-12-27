@@ -17,7 +17,7 @@ The milestone has three parts, each with its own pull request. No scan loading, 
 
 ## Part B: large libraries (cloud session, then laptop)
 
-- Find which pinned vcpkg version provides ITK 5.4, VTK 9.6 and Qt 6 together, and report any mismatch to the owner before working around it
+- Check that the pinned vcpkg version builds ITK 5.4, VTK 9.3.0 and Qt 6 together, and report any mismatch to the owner before working around it
 - Add them as optional features, so the core still builds without them
 - Choose a caching method, because these libraries are slow to compile, and propose it to the owner
 

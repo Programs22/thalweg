@@ -8,12 +8,13 @@ A *thalweg* is the line of deepest flow in a river, much like the centreline of 
 
 ## Status
 
-Planning is finished and there is no application code yet. See [PROGRESS.md](PROGRESS.md).
+The core library and command line program build, but only show their version. Nothing medical works yet. See [PROGRESS.md](PROGRESS.md).
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Decisions](docs/decisions/README.md)
+- [Building](docs/building.md)
 - [Coding style](docs/coding-style.md)
 - [Milestone 1: foundation](docs/milestones/01-foundation.md)
 

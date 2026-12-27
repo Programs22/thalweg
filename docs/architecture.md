@@ -75,12 +75,12 @@ Every library is pinned to a fixed version, so a result can be reproduced later.
 | Compiler (Windows) | Visual Studio 2022 | [CUDA 13.4 supports it with C++20](https://docs.nvidia.com/cuda/archive/13.4.2/cuda-installation-guide-microsoft-windows/index.html). VS 2026 is listed too, but a [user has reported a compiler rejection](https://forums.developer.nvidia.com/t/cuda-13-4-1-nvcc-13-4-59-rejects-complete-visual-studio-build-tools-2026-with-host-compiler-targets-unsupported-os/383253) |
 | Compiler (Linux) | GCC, core library only | Used by cloud sessions and automated tests |
 | Imaging | ITK 5.4 | The [long-term support line](https://docs.itk.org/en/latest/releases/6.0b02.html); ITK 6 is a later upgrade |
-| 3D and meshes | VTK 9.6 | [Released February 2026](https://docs.vtk.org/en/v9.6.0/release_details/9.6.html) |
+| 3D and meshes | VTK 9.3.0 | The newest version in vcpkg ([decision 0013](decisions/0013-vtk-9-3-from-vcpkg.md)) |
 | Interface | Qt 6 Widgets | Most established route for embedding VTK. Linked dynamically to meet the LGPL licence |
 | GPU | CUDA 13.4 | Matches the RTX 3050 |
 | Build and packages | CMake presets, vcpkg | Same build on the laptop and in the cloud |
 | Tests | GoogleTest, plus Python for validation plots | Separates code checks from scientific checks |
-| Saved cases | JSON settings, NIfTI masks, VTKHDF flow results | Open formats that other tools can read |
+| Saved cases | JSON settings, NIfTI masks, VTKHDF flow results | Open formats that other tools can read. VTK 9.3.0 reads VTKHDF but cannot write it, so the writing method is still open |
 
 The laptop runs Windows build 26300, which is newer than the 25H2 release in NVIDIA’s list. CUDA therefore gets a small test program before any solver work depends on it.
 

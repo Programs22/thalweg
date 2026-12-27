@@ -1,0 +1,21 @@
+name: Set up vcpkg
+description: Fetches vcpkg at the baseline pinned in vcpkg.json and sets VCPKG_ROOT
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch the pinned vcpkg
+      shell: bash
+      run: |
+        baseline=$(jq -r '."builtin-baseline"' vcpkg.json | tr -d '\r')
+        git init --quiet vcpkg-tool
+        git -C vcpkg-tool fetch --quiet --depth 1 https://github.com/microsoft/vcpkg "$baseline"
+        git -C vcpkg-tool checkout --quiet FETCH_HEAD
+
+    - name: Build vcpkg and set VCPKG_ROOT
+      shell: pwsh
+      run: |
+        $script = if ($IsWindows) { 'bootstrap-vcpkg.bat' } else { 'bootstrap-vcpkg.sh' }
+        & (Join-Path $PWD 'vcpkg-tool' $script) -disableMetrics
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        "VCPKG_ROOT=$(Join-Path $PWD 'vcpkg-tool')" >> $env:GITHUB_ENV
