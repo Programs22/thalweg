@@ -1,10 +1,25 @@
 cmake_minimum_required(VERSION 3.28)
 
 option(THALWEG_BUILD_TESTS "Build the tests, which need GoogleTest" ON)
+option(THALWEG_WITH_ITK "Build the parts that need ITK" OFF)
+option(THALWEG_WITH_VTK "Build the parts that need VTK" OFF)
+option(THALWEG_WITH_QT "Build the parts that need Qt and VTK" OFF)
 
 # vcpkg reads this list inside project(), so it must be set first.
 if(THALWEG_BUILD_TESTS)
     list(APPEND VCPKG_MANIFEST_FEATURES "tests")
+endif()
+
+if(THALWEG_WITH_ITK)
+    list(APPEND VCPKG_MANIFEST_FEATURES "itk")
+endif()
+
+if(THALWEG_WITH_VTK)
+    list(APPEND VCPKG_MANIFEST_FEATURES "vtk")
+endif()
+
+if(THALWEG_WITH_QT)
+    list(APPEND VCPKG_MANIFEST_FEATURES "qt")
 endif()
 
 project(thalweg VERSION 0.1.0 LANGUAGES CXX)

@@ -15,13 +15,15 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part A, step 4: GitHub Actions jobs and [build instructions](docs/building.md)
 - Milestone 1, part A merged
 - Milestone 1, part B, step 1: branch naming rule and decision 0014
+- Milestone 1, part B, steps 2 to 4: ITK, VTK and Qt options and tests written, but not yet compiled
 
 ## Next
 
-- Milestone 1, part B: add ITK, then VTK, then Qt as optional features, then check licences and add the GitHub Actions job
+- Milestone 1, part B: get the full build passing on Linux, then Windows, then check licences
 
 ## Open questions
 
+- Cloud sessions cannot build ITK, VTK or Qt: the network policy blocks `sqlite.org` and `ftp.gnu.org`, which vcpkg downloads from. GitHub Actions builds them instead.
 - VTK 9.3.0 cannot write VTKHDF files. Choose how to write flow results before saved cases are built.
 - The VMTK trial must be repeated with VTK 9.3.0 (part C).
 - Accuracy targets other than wall stress in a straight tube are proposals and need the owner's approval.

@@ -33,6 +33,18 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     },
     {
+      "name": "linux-full",
+      "displayName": "Linux, GCC, release, with ITK, VTK and Qt",
+      "inherits": "linux-release",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux-release",
+        "VCPKG_HOST_TRIPLET": "x64-linux-release",
+        "THALWEG_WITH_ITK": "ON",
+        "THALWEG_WITH_VTK": "ON",
+        "THALWEG_WITH_QT": "ON"
+      }
+    },
+    {
       "name": "windows",
       "displayName": "Windows, Visual Studio 2022",
       "inherits": "base",
@@ -43,13 +55,30 @@
         "CMAKE_CONFIGURATION_TYPES": "Debug;Release",
         "VCPKG_TARGET_TRIPLET": "x64-windows"
       }
+    },
+    {
+      "name": "windows-full",
+      "displayName": "Windows, Visual Studio 2022, with ITK, VTK and Qt",
+      "inherits": "windows",
+      "cacheVariables": {
+        "THALWEG_WITH_ITK": "ON",
+        "THALWEG_WITH_VTK": "ON",
+        "THALWEG_WITH_QT": "ON"
+      }
     }
   ],
   "buildPresets": [
     { "name": "linux-debug", "configurePreset": "linux-debug" },
     { "name": "linux-release", "configurePreset": "linux-release" },
     { "name": "windows-debug", "configurePreset": "windows", "configuration": "Debug" },
-    { "name": "windows-release", "configurePreset": "windows", "configuration": "Release" }
+    { "name": "windows-release", "configurePreset": "windows", "configuration": "Release" },
+    { "name": "linux-full", "configurePreset": "linux-full" },
+    { "name": "windows-full-debug", "configurePreset": "windows-full", "configuration": "Debug" },
+    {
+      "name": "windows-full-release",
+      "configurePreset": "windows-full",
+      "configuration": "Release"
+    }
   ],
   "testPresets": [
     {
@@ -70,6 +99,19 @@
       "name": "windows-release",
       "inherits": "test-base",
       "configurePreset": "windows",
+      "configuration": "Release"
+    },
+    { "name": "linux-full", "inherits": "test-base", "configurePreset": "linux-full" },
+    {
+      "name": "windows-full-debug",
+      "inherits": "test-base",
+      "configurePreset": "windows-full",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-full-release",
+      "inherits": "test-base",
+      "configurePreset": "windows-full",
       "configuration": "Release"
     }
   ]
