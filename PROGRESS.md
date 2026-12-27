@@ -13,11 +13,12 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part A, step 2: `thalweg` command line program
 - Milestone 1, part A, step 3: GoogleTest suite and command line tests
 - Milestone 1, part A, step 4: GitHub Actions jobs and [build instructions](docs/building.md)
+- Milestone 1, part A merged
+- Milestone 1, part B, step 1: branch naming rule and decision 0014
 
 ## Next
 
-- Milestone 1, part A: owner reviews and merges the pull request once all GitHub Actions jobs pass
-- Milestone 1, part B: ITK, VTK and Qt as optional features
+- Milestone 1, part B: add ITK, then VTK, then Qt as optional features, then check licences and add the GitHub Actions job
 
 ## Open questions
 

@@ -17,3 +17,4 @@ Each important choice has one short record. The project owner approves a record 
 | 0011 | [Coding style enforced by tools](0011-coding-style-enforced-by-tools.md) | Approved |
 | 0012 | [Build tools and pinned versions](0012-build-tools-and-pinned-versions.md) | Approved |
 | 0013 | [VTK 9.3.0 from vcpkg](0013-vtk-9-3-from-vcpkg.md) | Approved |
+| 0014 | [Optional libraries and caching](0014-optional-libraries-and-caching.md) | Approved |
