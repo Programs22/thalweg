@@ -7,6 +7,7 @@ Update this file after every completed step, so that a new session can continue 
 ## Done
 
 - Architecture v0.1 and decisions 0001 to 0010 approved (27 December 2026)
+- Coding style agreed, with clang-format and clang-tidy settings (decision 0011)
 
 ## Next
 

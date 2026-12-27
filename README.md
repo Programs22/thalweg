@@ -14,6 +14,7 @@ Planning is finished and there is no application code yet. See [PROGRESS.md](PRO
 
 - [Architecture](docs/architecture.md)
 - [Decisions](docs/decisions/README.md)
+- [Coding style](docs/coding-style.md)
 - [Milestone 1: foundation](docs/milestones/01-foundation.md)
 
 ## Licence

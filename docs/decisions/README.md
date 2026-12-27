@@ -14,3 +14,4 @@ Each important choice has one short record. The project owner approves a record 
 | 0008 | [First flow model: rigid walls and steady flow](0008-first-flow-model-rigid-walls-and-steady-flow.md) | Approved |
 | 0009 | [VMTK for centrelines, replaceable later](0009-vmtk-for-centrelines-replaceable-later.md) | Approved |
 | 0010 | [Grid spacing and wall stress targets](0010-grid-spacing-and-wall-stress-targets.md) | Approved |
+| 0011 | [Coding style enforced by tools](0011-coding-style-enforced-by-tools.md) | Approved |

@@ -11,8 +11,9 @@ The milestone has three parts, each with its own pull request. No scan loading, 
 - `thalweg` command line program that prints its version and "Research use only"
 - GoogleTest suite, with GoogleTest from a pinned vcpkg manifest
 - GitHub Actions that build and test the core on Linux and Windows
+- A GitHub Actions job that runs clang-format and clang-tidy, pinned to version 21, as set out in the [coding style](../coding-style.md)
 
-**Done when:** a fresh clone builds and passes its tests with the documented commands, and both GitHub Actions jobs pass.
+**Done when:** a fresh clone builds and passes its tests with the documented commands, and all GitHub Actions jobs pass.
 
 ## Part B: large libraries (cloud session, then laptop)
 
