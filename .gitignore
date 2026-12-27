@@ -1,0 +1,29 @@
+# Build output
+/build/
+/out/
+/install/
+CMakeUserPresets.json
+vcpkg_installed/
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+
+# Python
+__pycache__/
+.venv/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Scans and simulation data must never be committed
+/data/
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+*.vtkhdf
