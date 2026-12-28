@@ -67,5 +67,6 @@ jobs:
       - uses: ./.github/actions/setup-vcpkg
       # clang-tidy reads the compiler flags that this step writes.
       - run: cmake --preset linux-debug
+      # The full build checks tests/libraries, because those files need ITK, VTK and Qt.
       - name: clang-tidy
-        run: git ls-files '*.cpp' | xargs clang-tidy --quiet -p build/linux-debug
+        run: git ls-files '*.cpp' ':!tests/libraries' | xargs clang-tidy --quiet -p build/linux-debug

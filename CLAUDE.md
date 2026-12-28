@@ -15,6 +15,7 @@ Thalweg turns a brain scan into a 3D aneurysm model, simulates its blood flow, a
 
 ## Workflow
 
+- Name each branch `claude/` followed by a short description of the feature or problem, such as `claude/optional-itk-vtk-qt`. Never use a random name.
 - Work on a branch and open a pull request. Never push to `main`; the owner merges.
 - Commit and push after each completed step, and update `PROGRESS.md` in the same push. Unpushed work can be lost.
 - Keep each pull request small enough to review in one sitting.

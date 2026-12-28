@@ -1,0 +1,112 @@
+name: Full build
+
+# Builds ITK, VTK and Qt, which is slow, so it runs only when related files change.
+# See docs/decisions/0014-optional-libraries-and-caching.md.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - vcpkg.json
+      - CMakeLists.txt
+      - CMakePresets.json
+      - cmake/**
+      - tests/libraries/**
+      - .github/actions/**
+      - .github/workflows/full-build.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+# Runs wait for each other instead of being cancelled, so a long build is never thrown away.
+concurrency:
+  group: full-build-${{ github.ref }}
+
+env:
+  VCPKG_DISABLE_METRICS: 1
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg-cache
+
+jobs:
+  full:
+    name: Full build (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            runner: ubuntu-24.04
+            configure: linux-full
+            build: linux-full
+            triplet: x64-linux-release
+            options: --clean-after-build
+          - name: Windows
+            runner: windows-2022
+            configure: windows-full
+            build: windows-full-release
+            triplet: x64-windows-release
+            # Qt and VTK need a short build path on Windows.
+            options: --clean-after-build;--x-buildtrees-root=C:/b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-vcpkg
+
+      - name: Install Linux system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build autoconf autoconf-archive automake libtool \
+            libxt-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev \
+            '^libxcb.*-dev' libx11-xcb-dev libxrender-dev libxi-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev
+
+      - name: Create the package cache folder
+        shell: bash
+        run: mkdir -p vcpkg-cache
+
+      - name: Restore compiled libraries
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: vcpkg-cache
+          key: vcpkg-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json') }}-${{ github.run_id }}
+          restore-keys: vcpkg-${{ matrix.triplet }}-
+
+      - name: Build the libraries and configure
+        id: configure
+        shell: bash
+        run: |
+          before=$(find vcpkg-cache -name '*.zip' | wc -l)
+          cmake --preset ${{ matrix.configure }} \
+            -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
+            -DVCPKG_HOST_TRIPLET=${{ matrix.triplet }} \
+            "-DVCPKG_INSTALL_OPTIONS=${{ matrix.options }}" || status=$?
+          after=$(find vcpkg-cache -name '*.zip' | wc -l)
+          echo "New packages: $((after - before))"
+          du -sh vcpkg-cache
+          [ "$after" -eq "$before" ] || echo "changed=true" >> "$GITHUB_OUTPUT"
+          exit "${status:-0}"
+
+      # Also runs after a failure, so the next run continues instead of starting again.
+      - name: Save compiled libraries
+        if: always() && steps.configure.outputs.changed == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: vcpkg-cache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - run: cmake --build --preset ${{ matrix.build }}
+      - run: ctest --preset ${{ matrix.build }}
+
+      - name: clang-tidy on the files that need these libraries
+        if: "!cancelled() && runner.os == 'Linux'"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/style"
+          "$RUNNER_TEMP/style/bin/pip" install -r requirements-dev.txt
+          git ls-files 'tests/libraries/*.cpp' |
+            xargs "$RUNNER_TEMP/style/bin/clang-tidy" --quiet -p build/linux-full

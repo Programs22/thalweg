@@ -23,3 +23,5 @@ add_cli_test(HelpShowsUsage "--help" 0 "Usage: thalweg")
 add_cli_test(NoOptionShowsHelp "" 0 "Usage: thalweg")
 add_cli_test(RejectsUnknownOption "--unknown" 2 "unknown option")
 add_cli_test(RejectsSecondOption "--version --help" 2 "too many options")
+
+add_subdirectory(libraries)

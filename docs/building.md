@@ -52,6 +52,43 @@ ctest --preset linux-debug
 
 For a release build, use `linux-release` in all three commands.
 
+## Build with ITK, VTK and Qt
+
+These libraries are optional and off by default. The first build compiles them, and later builds reuse the result.
+
+On GitHub's machines, the first release build took 2.8 hours on Windows. On Linux it takes roughly 1.5 to 2 hours. A build that reuses the libraries took 3 minutes on Linux. The Windows presets also build debug libraries, so expect a longer first build there.
+
+Each has its own option: `THALWEG_WITH_ITK`, `THALWEG_WITH_VTK` and `THALWEG_WITH_QT`. The presets below turn on all three.
+
+Windows:
+
+```powershell
+cmake --preset windows-full
+cmake --build --preset windows-full-debug
+ctest --preset windows-full-debug
+```
+
+For a release build, use `windows-full-release` in the last two commands.
+
+Linux needs more system packages. On Ubuntu 24.04:
+
+```bash
+sudo apt-get install ninja-build autoconf autoconf-archive automake libtool \
+  libxt-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev \
+  '^libxcb.*-dev' libx11-xcb-dev libxrender-dev libxi-dev \
+  libxkbcommon-dev libxkbcommon-x11-dev
+```
+
+Then:
+
+```bash
+cmake --preset linux-full
+cmake --build --preset linux-full
+ctest --preset linux-full
+```
+
+The Linux preset builds in release mode only.
+
 ## Build without tests
 
 The core library and command line program need no external libraries, so this works without vcpkg:
@@ -70,10 +107,12 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run -Werror
-git ls-files '*.cpp' | xargs clang-tidy --quiet -p build/linux-debug
+git ls-files '*.cpp' ':!tests/libraries' | xargs clang-tidy --quiet -p build/linux-debug
 ```
 
-clang-tidy needs the `linux-debug` preset to be configured first. The Visual Studio generator does not write the file that clang-tidy reads, so on Windows run only clang-format:
+clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries` need ITK, VTK and Qt, so check them with `-p build/linux-full` after configuring `linux-full`.
+
+The Visual Studio generator does not write the file that clang-tidy reads, so on Windows run only clang-format:
 
 ```powershell
 python -m venv .venv
@@ -82,4 +121,4 @@ pip install -r requirements-dev.txt
 clang-format --dry-run -Werror (git ls-files '*.cpp' '*.h')
 ```
 
-GitHub Actions runs both checks on every pull request.
+GitHub Actions checks the style on every pull request. It checks `tests/libraries` with clang-tidy only in the full build.
