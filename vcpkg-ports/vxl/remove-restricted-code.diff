@@ -1,0 +1,56 @@
+diff --git a/core/vnl/algo/CMakeLists.txt b/core/vnl/algo/CMakeLists.txt
+index 1666a0e..43d46d3 100644
+--- a/core/vnl/algo/CMakeLists.txt
++++ b/core/vnl/algo/CMakeLists.txt
+@@ -74,7 +74,6 @@ if(NETLIB_FOUND)
+     vnl_brent_minimizer.cxx vnl_brent_minimizer.h
+ 
+     # equation solvers
+-    vnl_rpoly_roots.cxx vnl_rpoly_roots.h
+     vnl_cpoly_roots.cxx vnl_cpoly_roots.h
+     vnl_rnpoly_solve.cxx vnl_rnpoly_solve.h
+     vnl_fit_parabola.h
+diff --git a/v3p/netlib/CMakeLists.txt b/v3p/netlib/CMakeLists.txt
+index 1c3df5d..787f8a5 100644
+--- a/v3p/netlib/CMakeLists.txt
++++ b/v3p/netlib/CMakeLists.txt
+@@ -3,8 +3,7 @@
+ project( netlib C )
+ 
+ set(netlib_sources
+-     # The "Triangle" program of Jonathan Richard Shewchuk
+-     triangle.c triangle.h
++     netlib_empty.c
+    )
+ 
+ vxl_add_library(
+@@ -366,9 +365,6 @@ set(V3P_NETLIB_linalg_SOURCES
+      linalg/lsmrBase.cxx linalg/lsmrBase.h
+      linalg/lsmrDense.cxx linalg/lsmrDense.h
+    )
+-set(V3P_NETLIB_toms_SOURCES
+-     toms/rpoly.c toms/rpoly.h
+-   )
+ set(V3P_NETLIB_datapac_SOURCES
+      datapac/camsun.c datapac/camsun.h
+    )
+@@ -403,7 +399,6 @@ set(v3p_netlib_sources
+      ${V3P_NETLIB_minpack_SOURCES}
+      ${V3P_NETLIB_opt_SOURCES}
+      ${V3P_NETLIB_linalg_SOURCES}
+-     ${V3P_NETLIB_toms_SOURCES}
+      ${V3P_NETLIB_datapac_SOURCES}
+      ${V3P_NETLIB_mathews_SOURCES}
+      ${V3P_NETLIB_sparse_SOURCES}
+diff --git a/v3p/netlib/v3p_netlib_prototypes.h b/v3p/netlib/v3p_netlib_prototypes.h
+index ae3c0d7..35768d0 100644
+--- a/v3p/netlib/v3p_netlib_prototypes.h
++++ b/v3p/netlib/v3p_netlib_prototypes.h
+@@ -273,7 +273,6 @@
+ #include "opt/lbfgs.h"
+ #include "opt/lbfgsb.h"
+ // #include "linalg/lsqr.h"  Removed due to ACM Copyright
+-#include "toms/rpoly.h"
+ #include "datapac/camsun.h"
+ #include "mathews/simpson.h"
+ #include "mathews/trapezod.h"
