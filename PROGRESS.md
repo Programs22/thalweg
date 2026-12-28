@@ -19,11 +19,11 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part B, step 5: [licence check](docs/licences.md), build times and cache sizes
 - Milestone 1, part B, step 6: GitHub Actions full build
 - Milestone 1, part B merged
-- Restricted Triangle and `rpoly` code removed from VXL (decision 0015); full build not yet run
+- Restricted Triangle and `rpoly` code removed from VXL (decision 0015); ITK still builds and all 16 tests pass on Linux and Windows
 
 ## Next
 
-- Run the full build without the restricted VXL code, then the owner reviews the pull request
+- The owner reviews and merges the pull request for decision 0015
 - Milestone 1, part C: laptop checks
 
 ## Open questions
