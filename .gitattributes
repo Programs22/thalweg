@@ -3,3 +3,6 @@
 *.bat text eol=crlf
 *.png binary
 *.stl binary
+
+# vcpkg recipes and patches must be identical on every system.
+vcpkg-ports/** -text -whitespace

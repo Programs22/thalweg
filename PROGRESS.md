@@ -18,17 +18,18 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part B, steps 2 to 4: ITK 5.4.4, VTK 9.3.0 and Qt 6.11.2 build together on Linux and Windows, and all 16 tests pass
 - Milestone 1, part B, step 5: [licence check](docs/licences.md), build times and cache sizes
 - Milestone 1, part B, step 6: GitHub Actions full build
+- Milestone 1, part B merged
+- Restricted Triangle and `rpoly` code removed from VXL (decision 0015); ITK still builds and all 16 tests pass on Linux and Windows
 
 ## Next
 
-- Owner reviews the part B pull request
+- The owner reviews and merges the pull request for decision 0015
 - Milestone 1, part C: laptop checks
 
 ## Open questions
 
-- vcpkg's ITK brings in the Triangle routine, whose licence limits commercial use. Decide what to do before releasing a program that uses ITK. See [licences](docs/licences.md).
 - Cloud sessions cannot build ITK, VTK or Qt: the network policy blocks `sqlite.org` and `ftp.gnu.org`, which vcpkg downloads from. GitHub Actions builds them instead.
-- Caching for cloud sessions needs a decision. The compiled libraries take about 0.8 GB on Linux and 1.3 GB on Windows. Proposal: publish the Linux ones as a GitHub release, which cloud sessions can download, once the Triangle question is settled. Until then, use GitHub Actions.
+- Caching for cloud sessions needs a decision. The compiled libraries take about 0.4 GB on Linux and 1.3 GB on Windows. Proposal: publish the Linux ones as a GitHub release, which cloud sessions can download. Until then, use GitHub Actions.
 - Debug builds of ITK, VTK and Qt on Windows are untested until part C.
 - VTK 9.3.0 cannot write VTKHDF files. Choose how to write flow results before saved cases are built.
 - The VMTK trial must be repeated with VTK 9.3.0 (part C).

@@ -7,6 +7,8 @@ on:
   pull_request:
     paths: &paths
       - vcpkg.json
+      - vcpkg-configuration.json
+      - vcpkg-ports/**
       - CMakeLists.txt
       - CMakePresets.json
       - cmake/**
@@ -102,6 +104,18 @@ jobs:
 
       - run: cmake --build --preset ${{ matrix.build }}
       - run: ctest --preset ${{ matrix.build }}
+
+      # Looks for text that only the removed VXL routines contain. See docs/decisions/0015.
+      - name: Check that restricted VXL code is absent
+        if: "!cancelled()"
+        shell: bash
+        run: |
+          status=0
+          grep -rlE 'Please report this bug to jrs|v3p_netlib_rpoly_' build/${{ matrix.configure }} \
+            --include='*_tests' --include='*.a' --include='*.lib' \
+            --include='*.dll' --include='*.exe' || status=$?
+          # grep returns 1 when it finds nothing, and 2 or more when it fails.
+          [ "$status" -eq 1 ]
 
       - name: clang-tidy on the files that need these libraries
         if: "!cancelled() && runner.os == 'Linux'"
