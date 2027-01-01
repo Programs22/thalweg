@@ -19,3 +19,4 @@ Each important choice has one short record. The project owner approves a record 
 | 0013 | [VTK 9.3.0 from vcpkg](0013-vtk-9-3-from-vcpkg.md) | Approved |
 | 0014 | [Optional libraries and caching](0014-optional-libraries-and-caching.md) | Approved |
 | 0015 | [Remove restricted code from VXL](0015-remove-restricted-vxl-code.md) | Approved |
+| 0016 | [Build only VMTK's centreline code](0016-vmtk-centrelines-only.md) | Approved |

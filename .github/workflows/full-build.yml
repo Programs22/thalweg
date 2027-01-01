@@ -1,6 +1,6 @@
 name: Full build
 
-# Builds ITK, VTK and Qt, which is slow, so it runs only when related files change.
+# Builds ITK, VTK, Qt and VMTK, which is slow, so it runs only when related files change.
 # See docs/decisions/0014-optional-libraries-and-caching.md.
 on:
   workflow_dispatch:
@@ -107,13 +107,13 @@ jobs:
       - run: cmake --build --preset ${{ matrix.build }}
       - run: ctest --preset ${{ matrix.build }}
 
-      # Looks for text that only the removed VXL routines contain. See docs/decisions/0015.
-      - name: Check that restricted VXL code is absent
+      # Looks for text that only the removed code contains. See docs/decisions/0015 and 0016.
+      - name: Check that restricted VXL and TetGen code is absent
         if: "!cancelled()"
         shell: bash
         run: |
           status=0
-          grep -rlE 'Please report this bug to jrs|v3p_netlib_rpoly_' build/${{ matrix.configure }} \
+          grep -rliE 'Please report this bug to jrs|v3p_netlib_rpoly_|tetgen' build/${{ matrix.configure }} \
             --include='*_tests' --include='*.a' --include='*.lib' \
             --include='*.dll' --include='*.exe' || status=$?
           # grep returns 1 when it finds nothing, and 2 or more when it fails.
