@@ -32,6 +32,10 @@ include(cmake/Warnings.cmake)
 add_subdirectory(src)
 add_subdirectory(apps/cli)
 
+if(THALWEG_WITH_QT)
+    add_subdirectory(apps/desktop)
+endif()
+
 if(THALWEG_WITH_CUDA)
     enable_language(CUDA)
     set(CMAKE_CUDA_EXTENSIONS OFF)

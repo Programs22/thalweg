@@ -12,6 +12,8 @@ on:
       - CMakeLists.txt
       - CMakePresets.json
       - cmake/**
+      - apps/desktop/**
+      - tests/desktop/**
       - tests/libraries/**
       - .github/actions/**
       - .github/workflows/full-build.yml
@@ -122,5 +124,5 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/style"
           "$RUNNER_TEMP/style/bin/pip" install -r requirements-dev.txt
-          git ls-files 'tests/libraries/*.cpp' |
+          git ls-files 'tests/libraries/*.cpp' '*desktop*.cpp' |
             xargs "$RUNNER_TEMP/style/bin/clang-tidy" --quiet -p build/linux-full

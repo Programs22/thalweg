@@ -26,6 +26,10 @@ add_cli_test(RejectsSecondOption "--version --help" 2 "too many options")
 
 add_subdirectory(libraries)
 
+if(THALWEG_WITH_QT)
+    add_subdirectory(desktop)
+endif()
+
 if(THALWEG_WITH_CUDA)
     add_subdirectory(cuda)
 endif()

@@ -56,7 +56,14 @@ For a release build, use `linux-release` in all three commands.
 
 These libraries are optional and off by default. The first build compiles them, and later builds reuse the result.
 
-On GitHub's machines, the first release build took 2.8 hours on Windows. On Linux it took 1.9 hours. A build that reuses the libraries took 3 minutes on Linux. The Windows presets also build debug libraries, so expect a longer first build there.
+On GitHub's machines, the first release build took 2.8 hours on Windows. On Linux it took 1.9 hours. A build that reuses the libraries took 3 minutes on Linux. The Windows presets also build debug libraries. On the laptop, with 6 jobs, that took about 2 hours.
+
+On Windows, keep at least 60 GB free for the first build, because one Qt package alone used about 35 GB while it compiled. To limit the space and memory it uses, configure like this:
+
+```powershell
+$env:VCPKG_MAX_CONCURRENCY = 6
+cmake --preset windows-full "-DVCPKG_INSTALL_OPTIONS=--clean-after-build;--x-buildtrees-root=$PWD/build/b"
+```
 
 Each has its own option: `THALWEG_WITH_ITK`, `THALWEG_WITH_VTK` and `THALWEG_WITH_QT`. The presets below turn on all three.
 
@@ -69,6 +76,12 @@ ctest --preset windows-full-debug
 ```
 
 For a release build, use `windows-full-release` in the last two commands.
+
+To open the window:
+
+```powershell
+build\windows-full\apps\desktop\Debug\thalweg-desktop.exe
+```
 
 Linux needs more system packages. On Ubuntu 24.04:
 
@@ -127,10 +140,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 git ls-files '*.cpp' '*.h' '*.cu' | xargs clang-format --dry-run -Werror
-git ls-files '*.cpp' ':!tests/libraries' ':!*cuda*' | xargs clang-tidy --quiet -p build/linux-debug
+git ls-files '*.cpp' ':!tests/libraries' ':!*desktop*' ':!*cuda*' | xargs clang-tidy --quiet -p build/linux-debug
 ```
 
-clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries` need ITK, VTK and Qt, so check them with `-p build/linux-full` after configuring `linux-full`.
+clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries`, `apps/desktop` and `tests/desktop` need ITK, VTK and Qt, so check them with `-p build/linux-full` after configuring `linux-full`.
 
 The Visual Studio generator does not write the file that clang-tidy reads, so on Windows run only clang-format:
 
@@ -149,4 +162,4 @@ clang-tidy --quiet (git ls-files '*cuda*.cpp') -- -std=c++20 -Iinclude -Isrc/cud
 
 clang-tidy does not check the `.cu` files, so keep them small.
 
-GitHub Actions checks the style on every pull request. It checks `tests/libraries` with clang-tidy only in the full build.
+GitHub Actions checks the style on every pull request. It checks the files that need ITK, VTK and Qt with clang-tidy only in the full build.
