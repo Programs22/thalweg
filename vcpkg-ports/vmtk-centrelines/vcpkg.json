@@ -1,0 +1,21 @@
+{
+  "name": "vmtk-centrelines",
+  "version": "1.5.2",
+  "description": "The centreline filters of the Vascular Modeling Toolkit, without TetGen.",
+  "homepage": "https://github.com/vmtk/vmtk",
+  "license": "BSD-3-Clause",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    {
+      "name": "vtk",
+      "default-features": false
+    }
+  ]
+}

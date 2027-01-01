@@ -6,7 +6,7 @@ Thalweg is GPL v3, so every library must be compatible with it. This is a techni
 
 ## Result
 
-All libraries checked are compatible, after two routines are removed from VXL, a maths library that ITK uses.
+All libraries checked are compatible, after two routines are removed from VXL, a maths library that ITK uses, and TetGen is removed from VMTK.
 
 ## Removed from VXL
 
@@ -17,14 +17,18 @@ vcpkg builds ITK with a separate copy of VXL 3.5.0. Thalweg removes two routines
 | Triangle, `v3p/netlib/triangle.c` | Its licence allows use in a commercial system only by arrangement with the author. GPL v3 does not allow that limit. |
 | `rpoly`, `v3p/netlib/toms/rpoly.c` | It is under ACM copyright. ITK's own copy of VXL removes it for that reason. |
 
-The full build on GitHub fails if either routine is found in a compiled library or program.
+## Removed from VMTK
+
+**Checked on 1 January 2027** for VMTK 1.5.2. Thalweg deletes TetGen from the VMTK source before compiling, because its licence limits commercial use. It then compiles only the files that find centrelines ([decision 0016](decisions/0016-vmtk-centrelines-only.md)). Each of those files is under VMTK's BSD licence, and parts are under VTK's.
+
+The full build on GitHub fails if TetGen or either VXL routine is found in a compiled library or program.
 
 ## Libraries
 
 | Library | Licence |
 |---|---|
 | ITK, OpenSSL, egl-registry | Apache 2.0 |
-| VTK, GoogleTest, HDF5, PCRE2, libuuid, verdict, GDCM | BSD 3-clause style |
+| VTK, VMTK, GoogleTest, HDF5, PCRE2, libuuid, verdict, GDCM | BSD 3-clause style |
 | Qt (all modules used) | LGPL v3 or GPL v3 |
 | fmt, JsonCpp, md4c, nlohmann-json, PEGTL, pugixml, libxml2, brotli, fontconfig, exprtk, PROJ, libgeotiff | MIT |
 | HarfBuzz | MIT style |
@@ -46,4 +50,3 @@ The full build on GitHub fails if either routine is found in a compiled library 
 ## Not checked
 
 - VTK and ITK also contain copies of other projects' code. Those licences were not read one by one.
-- VMTK is checked in part C.

@@ -52,7 +52,7 @@ ctest --preset linux-debug
 
 For a release build, use `linux-release` in all three commands.
 
-## Build with ITK, VTK and Qt
+## Build with ITK, VTK, Qt and VMTK
 
 These libraries are optional and off by default. The first build compiles them, and later builds reuse the result.
 
@@ -65,7 +65,7 @@ $env:VCPKG_MAX_CONCURRENCY = 6
 cmake --preset windows-full "-DVCPKG_INSTALL_OPTIONS=--clean-after-build;--x-buildtrees-root=$PWD/build/b"
 ```
 
-Each has its own option: `THALWEG_WITH_ITK`, `THALWEG_WITH_VTK` and `THALWEG_WITH_QT`. The presets below turn on all three.
+Each has its own option: `THALWEG_WITH_ITK`, `THALWEG_WITH_VTK`, `THALWEG_WITH_QT` and `THALWEG_WITH_VMTK`. The presets below turn on all four.
 
 Windows:
 
@@ -143,7 +143,7 @@ git ls-files '*.cpp' '*.h' '*.cu' | xargs clang-format --dry-run -Werror
 git ls-files '*.cpp' ':!tests/libraries' ':!*desktop*' ':!*cuda*' | xargs clang-tidy --quiet -p build/linux-debug
 ```
 
-clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries`, `apps/desktop` and `tests/desktop` need ITK, VTK and Qt, so check them with `-p build/linux-full` after configuring `linux-full`.
+clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries`, `apps/desktop` and `tests/desktop` need the optional libraries, so check them with `-p build/linux-full` after configuring `linux-full`.
 
 The Visual Studio generator does not write the file that clang-tidy reads, so on Windows run only clang-format:
 
@@ -162,4 +162,4 @@ clang-tidy --quiet (git ls-files '*cuda*.cpp') -- -std=c++20 -Iinclude -Isrc/cud
 
 clang-tidy does not check the `.cu` files, so keep them small.
 
-GitHub Actions checks the style on every pull request. It checks the files that need ITK, VTK and Qt with clang-tidy only in the full build.
+GitHub Actions checks the style on every pull request. It checks the files that need the optional libraries with clang-tidy only in the full build.

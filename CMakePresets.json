@@ -34,14 +34,15 @@
     },
     {
       "name": "linux-full",
-      "displayName": "Linux, GCC, release, with ITK, VTK and Qt",
+      "displayName": "Linux, GCC, release, with ITK, VTK, Qt and VMTK",
       "inherits": "linux-release",
       "cacheVariables": {
         "VCPKG_TARGET_TRIPLET": "x64-linux-release",
         "VCPKG_HOST_TRIPLET": "x64-linux-release",
         "THALWEG_WITH_ITK": "ON",
         "THALWEG_WITH_VTK": "ON",
-        "THALWEG_WITH_QT": "ON"
+        "THALWEG_WITH_QT": "ON",
+        "THALWEG_WITH_VMTK": "ON"
       }
     },
     {
@@ -58,12 +59,13 @@
     },
     {
       "name": "windows-full",
-      "displayName": "Windows, Visual Studio 2022, with ITK, VTK and Qt",
+      "displayName": "Windows, Visual Studio 2022, with ITK, VTK, Qt and VMTK",
       "inherits": "windows",
       "cacheVariables": {
         "THALWEG_WITH_ITK": "ON",
         "THALWEG_WITH_VTK": "ON",
-        "THALWEG_WITH_QT": "ON"
+        "THALWEG_WITH_QT": "ON",
+        "THALWEG_WITH_VMTK": "ON"
       }
     },
     {

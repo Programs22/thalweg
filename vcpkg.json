@@ -62,6 +62,12 @@
           ]
         }
       ]
+    },
+    "vmtk": {
+      "description": "VMTK, for centrelines",
+      "dependencies": [
+        "vmtk-centrelines"
+      ]
     }
   }
 }
