@@ -32,6 +32,15 @@ include(cmake/Warnings.cmake)
 add_subdirectory(src)
 add_subdirectory(apps/cli)
 
+if(THALWEG_WITH_QT)
+    # Found here, so that both the app and its tests can see the libraries.
+    find_package(Qt6 CONFIG REQUIRED COMPONENTS Widgets)
+    find_package(
+        VTK 9.3 CONFIG REQUIRED
+        COMPONENTS GUISupportQt InteractionStyle RenderingCore RenderingOpenGL2)
+    add_subdirectory(apps/desktop)
+endif()
+
 if(THALWEG_WITH_CUDA)
     enable_language(CUDA)
     set(CMAKE_CUDA_EXTENSIONS OFF)

@@ -8,9 +8,11 @@ set(qt_plugin_dir
 function(add_library_test target prefix)
     add_executable(${target} ${ARGN})
     target_link_libraries(${target} PRIVATE thalweg::core thalweg_warnings GTest::gtest_main)
+    # The first start is slow, because Windows checks every new DLL.
     gtest_discover_tests(
         ${target}
         TEST_PREFIX "${prefix}"
+        DISCOVERY_TIMEOUT 60
         PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             ENVIRONMENT_MODIFICATION "QT_PLUGIN_PATH=set:${qt_plugin_dir}")
