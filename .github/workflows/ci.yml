@@ -63,10 +63,13 @@ jobs:
           "$RUNNER_TEMP/style/bin/pip" install -r requirements-dev.txt
           echo "$RUNNER_TEMP/style/bin" >> "$GITHUB_PATH"
       - name: clang-format
-        run: git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run -Werror
+        run: git ls-files '*.cpp' '*.h' '*.cu' | xargs clang-format --dry-run -Werror
       - uses: ./.github/actions/setup-vcpkg
       # clang-tidy reads the compiler flags that this step writes.
       - run: cmake --preset linux-debug
       # The full build checks tests/libraries, because those files need ITK, VTK and Qt.
       - name: clang-tidy
-        run: git ls-files '*.cpp' ':!tests/libraries' | xargs clang-tidy --quiet -p build/linux-debug
+        # CUDA code is checked on the laptop, because GitHub has no CUDA Toolkit.
+        run: |
+          git ls-files '*.cpp' ':!tests/libraries' ':!*cuda*' |
+            xargs clang-tidy --quiet -p build/linux-debug

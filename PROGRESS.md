@@ -20,11 +20,23 @@ Update this file after every completed step, so that a new session can continue 
 - Milestone 1, part B, step 6: GitHub Actions full build
 - Milestone 1, part B merged
 - Restricted Triangle and `rpoly` code removed from VXL (decision 0015); ITK still builds and all 16 tests pass on Linux and Windows
+- Pull request for decision 0015 merged
+- Milestone 1, part C, step 1: CUDA check. On the laptop, all 14 tests pass in debug and release
+
+## Laptop measurements
+
+Measured on 1 January 2027 with `thalweg-cuda-check`, on Windows build 26300:
+
+- **GPU:** NVIDIA GeForce RTX 3050 Laptop GPU
+- **GPU memory:** 4 GB (4095 MiB), with 3305 MiB free while other apps were open
+- **CUDA:** toolkit 13.4, driver 610.91, which supports CUDA 13.3. The check works with this pair.
 
 ## Next
 
-- The owner reviews and merges the pull request for decision 0015
-- Milestone 1, part C: laptop checks
+- The owner reviews and merges the CUDA pull request
+- Milestone 1, part C, step 2: build ITK, VTK and Qt in debug and release on the laptop
+- Milestone 1, part C, step 3: Qt window with an empty VTK view
+- Milestone 1, part C, step 4: VMTK without TetGen, for centrelines only. The owner approved the plan and its limits: on a tube of 2 mm radius and 20 mm bend radius, the centreline within 0.1 mm and the radius within 5%, over the middle 80%
 
 ## Open questions
 
@@ -35,5 +47,4 @@ Update this file after every completed step, so that a new session can continue 
 - The VMTK trial must be repeated with VTK 9.3.0 (part C).
 - Accuracy targets other than wall stress in a straight tube are proposals and need the owner's approval.
 - The licences of both datasets must be confirmed before download.
-- GPU memory (assumed 4 GB) and solver speed must be measured on the laptop.
-- CUDA must be tested on the laptop's Windows build 26300.
+- Solver speed must be measured on the laptop.
