@@ -1,3 +1,5 @@
+include("${PROJECT_SOURCE_DIR}/cmake/DesktopLibraries.cmake")
+
 # The window is a library, so that the tests can use it.
 add_library(thalweg_desktop STATIC MainWindow.cpp)
 add_library(thalweg::desktop ALIAS thalweg_desktop)

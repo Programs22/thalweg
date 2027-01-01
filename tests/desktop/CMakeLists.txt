@@ -1,3 +1,5 @@
+include("${PROJECT_SOURCE_DIR}/cmake/DesktopLibraries.cmake")
+
 add_executable(thalweg_desktop_tests MainWindowTests.cpp)
 target_link_libraries(
     thalweg_desktop_tests PRIVATE thalweg::desktop thalweg_warnings GTest::gtest_main)
