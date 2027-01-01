@@ -4,6 +4,7 @@ option(THALWEG_BUILD_TESTS "Build the tests, which need GoogleTest" ON)
 option(THALWEG_WITH_ITK "Build the parts that need ITK" OFF)
 option(THALWEG_WITH_VTK "Build the parts that need VTK" OFF)
 option(THALWEG_WITH_QT "Build the parts that need Qt and VTK" OFF)
+option(THALWEG_WITH_CUDA "Build the parts that need the CUDA Toolkit" OFF)
 
 # vcpkg reads this list inside project(), so it must be set first.
 if(THALWEG_BUILD_TESTS)
@@ -30,6 +31,14 @@ include(cmake/Warnings.cmake)
 
 add_subdirectory(src)
 add_subdirectory(apps/cli)
+
+if(THALWEG_WITH_CUDA)
+    enable_language(CUDA)
+    set(CMAKE_CUDA_EXTENSIONS OFF)
+    find_package(CUDAToolkit 13.4 REQUIRED)
+    add_subdirectory(src/cuda)
+    add_subdirectory(apps/cuda-check)
+endif()
 
 if(THALWEG_BUILD_TESTS)
     enable_testing()

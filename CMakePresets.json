@@ -65,6 +65,15 @@
         "THALWEG_WITH_VTK": "ON",
         "THALWEG_WITH_QT": "ON"
       }
+    },
+    {
+      "name": "windows-cuda",
+      "displayName": "Windows, Visual Studio 2022, with CUDA",
+      "inherits": "windows",
+      "cacheVariables": {
+        "CMAKE_CUDA_ARCHITECTURES": "86",
+        "THALWEG_WITH_CUDA": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -77,6 +86,12 @@
     {
       "name": "windows-full-release",
       "configurePreset": "windows-full",
+      "configuration": "Release"
+    },
+    { "name": "windows-cuda-debug", "configurePreset": "windows-cuda", "configuration": "Debug" },
+    {
+      "name": "windows-cuda-release",
+      "configurePreset": "windows-cuda",
       "configuration": "Release"
     }
   ],
@@ -112,6 +127,18 @@
       "name": "windows-full-release",
       "inherits": "test-base",
       "configurePreset": "windows-full",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-cuda-debug",
+      "inherits": "test-base",
+      "configurePreset": "windows-cuda",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-cuda-release",
+      "inherits": "test-base",
+      "configurePreset": "windows-cuda",
       "configuration": "Release"
     }
   ]

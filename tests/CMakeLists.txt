@@ -25,3 +25,7 @@ add_cli_test(RejectsUnknownOption "--unknown" 2 "unknown option")
 add_cli_test(RejectsSecondOption "--version --help" 2 "too many options")
 
 add_subdirectory(libraries)
+
+if(THALWEG_WITH_CUDA)
+    add_subdirectory(cuda)
+endif()

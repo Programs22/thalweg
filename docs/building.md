@@ -89,6 +89,26 @@ ctest --preset linux-full
 
 The Linux preset builds in release mode only.
 
+## Build with CUDA
+
+This needs an NVIDIA GPU and the CUDA Toolkit 13.4. It is off by default, and GitHub does not build or test it.
+
+```powershell
+cmake --preset windows-cuda
+cmake --build --preset windows-cuda-debug
+ctest --preset windows-cuda-debug
+```
+
+For a release build, use `windows-cuda-release` in the last two commands. The preset builds for the RTX 30 series. For another GPU, set `CMAKE_CUDA_ARCHITECTURES`.
+
+`thalweg-cuda-check` shows the GPU and its memory, and checks a small calculation:
+
+```powershell
+build\windows-cuda\apps\cuda-check\Debug\thalweg-cuda-check.exe
+```
+
+vcpkg runs one installation at a time. If another build is installing libraries, this one waits.
+
 ## Build without tests
 
 The core library and command line program need no external libraries, so this works without vcpkg:
@@ -106,8 +126,8 @@ Install the pinned tools in a virtual environment. On Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run -Werror
-git ls-files '*.cpp' ':!tests/libraries' | xargs clang-tidy --quiet -p build/linux-debug
+git ls-files '*.cpp' '*.h' '*.cu' | xargs clang-format --dry-run -Werror
+git ls-files '*.cpp' ':!tests/libraries' ':!*cuda*' | xargs clang-tidy --quiet -p build/linux-debug
 ```
 
 clang-tidy needs the `linux-debug` preset to be configured first. The files in `tests/libraries` need ITK, VTK and Qt, so check them with `-p build/linux-full` after configuring `linux-full`.
@@ -118,7 +138,15 @@ The Visual Studio generator does not write the file that clang-tidy reads, so on
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-clang-format --dry-run -Werror (git ls-files '*.cpp' '*.h')
+clang-format --dry-run -Werror (git ls-files '*.cpp' '*.h' '*.cu')
 ```
+
+GitHub has no CUDA Toolkit, so check the CUDA `.cpp` files with clang-tidy on Windows, after building the `windows-cuda` preset:
+
+```powershell
+clang-tidy --quiet (git ls-files '*cuda*.cpp') -- -std=c++20 -Iinclude -Isrc/cuda -isystem "$env:CUDA_PATH\include" -isystem build\windows-cuda\vcpkg_installed\x64-windows\include
+```
+
+clang-tidy does not check the `.cu` files, so keep them small.
 
 GitHub Actions checks the style on every pull request. It checks `tests/libraries` with clang-tidy only in the full build.
